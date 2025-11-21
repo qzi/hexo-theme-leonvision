@@ -1,0 +1,84 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <% if (page.title) { %>
+        <title>
+            <%= page.title %> | <%= config.title %>
+        </title>
+        <% } else { %>
+            <title>
+                <%= config.title %>
+                    <% if (config.subtitle) { %> - <%= config.subtitle %>
+                            <% } %>
+            </title>
+            <% } %>
+
+                <meta name="description" content="<%= page.description || page.excerpt || config.description %>">
+                <meta name="keywords"
+                    content="<%= page.keywords || page.tags?.map(tag => tag.name).join(', ') || config.keywords %>">
+                <meta name="author" content="<%= config.author %>">
+
+                <!-- Open Graph -->
+                <meta property="og:type" content="<%= page.layout === 'post' ? 'article' : 'website' %>">
+                <meta property="og:title" content="<%= page.title || config.title %>">
+                <meta property="og:description" content="<%= page.description || page.excerpt || config.description %>">
+                <meta property="og:url" content="<%= page.permalink || config.url %>">
+                <meta property="og:site_name" content="<%= config.title %>">
+
+                <!-- Twitter Card -->
+                <meta name="twitter:card" content="summary_large_image">
+                <meta name="twitter:title" content="<%= page.title || config.title %>">
+                <meta name="twitter:description"
+                    content="<%= page.description || page.excerpt || config.description %>">
+
+                <!-- Mermaid Configuration -->
+                <% if (theme.mermaid && theme.mermaid.enable) { %>
+                    <meta name="mermaid-config" data-light-theme="<%= theme.mermaid.theme?.light || 'default' %>"
+                        data-dark-theme="<%= theme.mermaid.theme?.dark || 'dark' %>">
+                    <% } %>
+
+                        <!-- Favicon -->
+                        <link rel="icon" href="<%- url_for('/images/favicon.ico') %>">
+
+                        <!-- Google Fonts -->
+                        <% if (theme.font.enable) { %>
+                            <link rel="preconnect" href="https://fonts.googleapis.com">
+                            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+                            <link
+                                href="https://fonts.googleapis.com/css2?family=<%= theme.font.family %>:wght@300;400;500;600;700&display=swap"
+                                rel="stylesheet">
+                            <% } %>
+
+                                <!-- Stylesheets -->
+                                <!-- Stylesheets -->
+                                <%- css('css/style') %>
+                                    <%- css('css/extra') %>
+                                        <%- css('css/mermaid') %> <%- css('css/extra') %>
+
+                                                <!-- RSS Feed -->
+                                                <% if (config.feed) { %>
+                                                    <link rel="alternate" type="application/atom+xml"
+                                                        href="<%- url_for(config.feed.path) %>"
+                                                        title="<%= config.title %>">
+                                                    <% } %>
+
+                                                        <!-- Mermaid.js for diagrams -->
+                                                        <% if (theme.mermaid && theme.mermaid.enable) { %>
+                                                            <% let mermaidUrl; if (theme.mermaid.custom_url) {
+                                                                mermaidUrl=theme.mermaid.custom_url; } else { const
+                                                                version=theme.mermaid.version || '10' ; const
+                                                                cdn=theme.mermaid.cdn || 'jsdelivr' ; if
+                                                                (cdn==='jsdelivr' ) {
+                                                                mermaidUrl=`https://cdn.jsdelivr.net/npm/mermaid@${version}/dist/mermaid.min.js`;
+                                                                } else if (cdn==='unpkg' ) {
+                                                                mermaidUrl=`https://unpkg.com/mermaid@${version}/dist/mermaid.min.js`;
+                                                                } else if (cdn==='cdnjs' ) {
+                                                                mermaidUrl=`https://cdnjs.cloudflare.com/ajax/libs/mermaid/${version}/mermaid.min.js`;
+                                                                } else {
+                                                                mermaidUrl=`https://cdn.jsdelivr.net/npm/mermaid@${version}/dist/mermaid.min.js`;
+                                                                } } %>
+                                                                <script src="<%- mermaidUrl %>"></script>
+                                                                <% } %>
+</head>

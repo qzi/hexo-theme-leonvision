@@ -1,0 +1,30 @@
+/* Mermaid Diagram Styles */
+
+.mermaid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: var(--spacing-xl) 0;
+    padding: var(--spacing-lg);
+    background: var(--color-bg-secondary);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    overflow-x: auto;
+}
+
+/* Dark mode adjustments for Mermaid */
+[data-theme="dark"] .mermaid {
+    background: var(--color-bg-tertiary);
+}
+
+/* Ensure Mermaid SVG is responsive */
+.mermaid svg {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Mermaid text colors */
+[data-theme="dark"] .mermaid .nodeLabel,
+[data-theme="dark"] .mermaid .edgeLabel {
+    color: var(--color-text);
+}

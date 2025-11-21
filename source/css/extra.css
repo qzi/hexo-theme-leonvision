@@ -1,0 +1,66 @@
+/* Additional CSS for Copy Code Button and Scroll to Top */
+
+.copy-code-button {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 0.375rem 0.75rem;
+    background: var(--color-accent);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+    opacity: 0;
+    transition: all var(--transition-fast);
+    font-weight: 500;
+}
+
+pre:hover .copy-code-button {
+    opacity: 1;
+}
+
+.copy-code-button:hover {
+    background: var(--color-accent-dark);
+    transform: scale(1.05);
+}
+
+.copy-code-button.copied {
+    background: #10b981;
+}
+
+.scroll-to-top {
+    position: fixed;
+    bottom: calc(var(--spacing-xl) + 60px);
+    right: var(--spacing-xl);
+    width: 45px;
+    height: 45px;
+    border-radius: var(--radius-full);
+    background: var(--color-bg-secondary);
+    border: 2px solid var(--color-border);
+    color: var(--color-text);
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-base);
+    z-index: 998;
+}
+
+.scroll-to-top:hover {
+    background: var(--color-accent);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+@media (max-width: 768px) {
+    .scroll-to-top {
+        bottom: calc(var(--spacing-lg) + 55px);
+        right: var(--spacing-lg);
+        width: 40px;
+        height: 40px;
+    }
+}

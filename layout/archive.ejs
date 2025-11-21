@@ -1,0 +1,58 @@
+<div class="archive-page">
+    <header class="archive-header">
+        <h1 class="archive-title">
+            <% if (page.category) { %>
+                Category: <%= page.category %>
+                    <% } else if (page.tag) { %>
+                        Tag: <%= page.tag %>
+                            <% } else if (page.archive) { %>
+                                <% if (page.year) { %>
+                                    Archive: <%= page.year %>
+                                        <% if (page.month) { %>/<%= page.month %>
+                                                <% } %>
+                                                    <% } else { %>
+                                                        Archives
+                                                        <% } %>
+                                                            <% } %>
+        </h1>
+        <p class="archive-count">
+            <%= page.posts.length %> post<%= page.posts.length !==1 ? 's' : '' %>
+        </p>
+    </header>
+
+    <div class="archive-timeline">
+        <% var lastYear=0; page.posts.each(function(post) { var year=post.date.year(); if (lastYear !==year) { if
+            (lastYear !==0) { %>
+    </div>
+    <% } lastYear=year; %>
+        <div class="archive-year">
+            <h2 class="year-label">
+                <%= year %>
+            </h2>
+            <% } %>
+                <article class="archive-post">
+                    <time datetime="<%= post.date.toISOString() %>">
+                        <%= post.date.format('MMM DD') %>
+                    </time>
+                    <h3 class="archive-post-title">
+                        <a href="<%- url_for(post.path) %>">
+                            <%= post.title %>
+                        </a>
+                    </h3>
+
+                    <% if (post.categories && post.categories.length) { %>
+                        <span class="archive-post-category">
+                            <%= post.categories.data[0].name %>
+                        </span>
+                        <% } %>
+                </article>
+                <% }); %>
+        </div>
+</div>
+
+<% if (page.total> 1) { %>
+    <nav class="pagination">
+        <%- paginator({ prev_text: '← Previous' , next_text: 'Next →' , mid_size: 2, end_size: 1 }) %>
+    </nav>
+    <% } %>
+        </div>

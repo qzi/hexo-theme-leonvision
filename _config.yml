@@ -1,0 +1,74 @@
+# Hexo Theme LeonVision Configuration
+
+# Site Information
+menu:
+  Home: /
+  Archives: /archives
+  About: /about
+  Tags: /tags
+  Categories: /categories
+
+# Social Links
+social:
+  GitHub: https://github.com/yourusername
+  Twitter: https://twitter.com/yourusername
+  Email: mailto:your@email.com
+
+# Sidebar
+sidebar:
+  position: right
+  display: post
+
+# Appearance
+appearance:
+  # Primary accent color (HSL format for easy theming)
+  accent_hue: 260
+  accent_saturation: 80
+  accent_lightness: 60
+  
+  # Enable dark mode toggle
+  dark_mode: true
+  
+  # Default theme (light or dark)
+  default_theme: light
+
+# Typography
+font:
+  # Google Fonts
+  enable: true
+  family: Inter
+  
+# Features
+features:
+  # Reading progress bar
+  reading_progress: true
+  
+  # Smooth scroll
+  smooth_scroll: true
+  
+  # Code highlighting
+  highlight: true
+  
+  # Search
+  search: true
+  
+  # Table of contents
+  toc: true
+  
+  # Share buttons
+  share: true
+
+# Footer
+footer:
+  copyright: true
+  powered: true
+  
+# Analytics (optional)
+analytics:
+  google: ""
+  baidu: ""
+
+# Comments (optional)
+comments:
+  enable: false
+  provider: "" # disqus, gitalk, etc.

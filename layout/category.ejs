@@ -1,0 +1,64 @@
+<div class="category-page">
+    <header class="category-header">
+        <h1 class="category-title">
+            <%= page.category %>
+        </h1>
+        <p class="category-count">
+            <%= page.posts.length %> post<%= page.posts.length !==1 ? 's' : '' %>
+        </p>
+    </header>
+
+    <div class="posts-grid">
+        <% page.posts.each(function(post) { %>
+            <article class="post-card">
+                <% if (post.photos && post.photos.length) { %>
+                    <div class="post-thumbnail">
+                        <a href="<%- url_for(post.path) %>">
+                            <img src="<%- url_for(post.photos[0]) %>" alt="<%= post.title %>">
+                        </a>
+                    </div>
+                    <% } %>
+
+                        <div class="post-card-content">
+                            <header class="post-card-header">
+                                <h2 class="post-card-title">
+                                    <a href="<%- url_for(post.path) %>">
+                                        <%= post.title %>
+                                    </a>
+                                </h2>
+
+                                <div class="post-meta">
+                                    <time datetime="<%= post.date.toISOString() %>">
+                                        <%= post.date.format(config.date_format) %>
+                                    </time>
+                                </div>
+                            </header>
+
+                            <% if (post.excerpt) { %>
+                                <div class="post-excerpt">
+                                    <%- post.excerpt %>
+                                </div>
+                                <% } %>
+
+                                    <% if (post.tags && post.tags.length) { %>
+                                        <div class="post-tags">
+                                            <% post.tags.each(function(tag) { %>
+                                                <a href="<%- url_for(tag.path) %>" class="tag">#<%= tag.name %></a>
+                                                <% }); %>
+                                        </div>
+                                        <% } %>
+
+                                            <a href="<%- url_for(post.path) %>" class="read-more">
+                                                Read More →
+                                            </a>
+                        </div>
+            </article>
+            <% }); %>
+    </div>
+
+    <% if (page.total> 1) { %>
+        <nav class="pagination">
+            <%- paginator({ prev_text: '← Previous' , next_text: 'Next →' , mid_size: 2, end_size: 1 }) %>
+        </nav>
+        <% } %>
+</div>

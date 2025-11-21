@@ -1,0 +1,64 @@
+<article class="post-page">
+    <header class="post-header">
+        <h1 class="post-title">
+            <%= page.title %>
+        </h1>
+
+        <div class="post-meta">
+            <time datetime="<%= page.date.toISOString() %>">
+                <%= page.date.format(config.date_format) %>
+            </time>
+
+            <% if (page.categories && page.categories.length) { %>
+                <span class="post-category">
+                    <a href="<%- url_for(page.categories.data[0].path) %>">
+                        <%= page.categories.data[0].name %>
+                    </a>
+                </span>
+                <% } %>
+
+                    <% if (theme.features.reading_progress && page.content) { %>
+                        <span class="reading-time">
+                            <%= Math.ceil(page.content.split(' ').length / 200) %> min read
+        </span>
+      <% } %>
+    </div>
+    
+    <% if (page.tags && page.tags.length) { %>
+      <div class="post-tags">
+        <% page.tags.each(function(tag) { %>
+          <a href="<%- url_for(tag.path) %>" class="tag">#<%= tag.name %></a>
+        <% }); %>
+      </div>
+    <% } %>
+  </header>
+  
+  <% if (theme.features.toc && page.toc !== false) { %>
+    <aside class="table-of-contents">
+      <h3>Table of Contents</h3>
+      <%- toc(page.content, {list_number: false}) %>
+    </aside>
+  <% } %>
+  
+  <div class="post-content">
+    <%- page.content %>
+  </div>
+  
+  <% if (page.prev || page.next) { %>
+    <nav class="post-navigation">
+      <% if (page.prev) { %>
+        <a href="<%- url_for(page.prev.path) %>" class="prev-post">
+          <span class="nav-label">← Previous</span>
+          <span class="nav-title"><%= page.prev.title %></span>
+        </a>
+      <% } %>
+      
+      <% if (page.next) { %>
+        <a href="<%- url_for(page.next.path) %>" class="next-post">
+          <span class="nav-label">Next →</span>
+          <span class="nav-title"><%= page.next.title %></span>
+        </a>
+      <% } %>
+    </nav>
+  <% } %>
+</article>
